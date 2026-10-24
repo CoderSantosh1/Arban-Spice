@@ -49,6 +49,16 @@ body {
 }
 
 @layer components {
+/* Consistent vertical rhythm for page sections (~120px between two sections on desktop) */
+.section-y {
+  padding-block: 48px;
+}
+@media (min-width: 1024px) {
+  .section-y {
+    padding-block: 60px;
+  }
+}
+
 /* ---------- Reusable pieces ---------- */
 .container-x {
   width: 100%;

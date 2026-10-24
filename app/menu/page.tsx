@@ -39,7 +39,7 @@ export default function MenuPage() {
       <PageBanner title={menuPageContent.title} />
 
       {/* Special menu */}
-      <section className="relative overflow-hidden py-16 lg:py-24">
+      <section className="relative overflow-hidden section-y">
         <LeafBranch className="absolute top-6 -left-6 h-56 w-36 animate-sway opacity-70" />
         <LeafBranch flip className="absolute -right-6 bottom-0 h-56 w-36 animate-sway opacity-70 [animation-delay:-3s]" />
         <div className="container-x relative">
@@ -82,7 +82,7 @@ export default function MenuPage() {
       </section>
 
       {/* Main menu */}
-      <section className="relative overflow-hidden py-16 lg:py-20">
+      <section className="relative overflow-hidden section-y">
         <Reveal variant="left" className="absolute top-24 left-0 hidden h-[500px] w-[200px] xl:block">
           <div className="absolute inset-0 -translate-x-5 -rotate-3 bg-gold" />
           <div className="relative h-full w-full -rotate-3 overflow-hidden border-4 border-white shadow-xl">
@@ -129,7 +129,7 @@ export default function MenuPage() {
       </section>
 
       {/* Seafood & desserts */}
-      <section className="relative overflow-hidden bg-cream-2/70 py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-cream-2/70 section-y">
         <div className="container-x relative">
           <div className="text-center">
             <Reveal variant="down" className="flex items-center justify-center gap-3 text-gold">

@@ -6,7 +6,7 @@ import Reveal from "@/components/shared/Reveal";
 
 export function AboutIntro({ full = false }: { full?: boolean }) {
   return (
-    <section className="relative overflow-hidden py-20 lg:py-28">
+    <section className="relative overflow-hidden section-y">
       <div aria-hidden className="absolute top-8 left-0 hidden h-[310px] w-[35%] bg-beige lg:block" />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <Reveal variant="clip" className="relative">

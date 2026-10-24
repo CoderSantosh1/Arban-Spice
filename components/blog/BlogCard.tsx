@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { posts } from "@/app/types";
+import { postSlug, posts } from "@/app/types";
 import { ArrowRight } from "@/components/shared/Icons";
 
 export function BlogCard({ date, cat, title, text, img }: (typeof posts)[number]) {
   return (
-    <Link href="/blog-details" className="group flex h-full flex-col border border-gold-2 bg-cream transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-20px_rgba(120,80,30,0.45)]">
+    <Link href={`/blog/${postSlug(title)}`} className="group flex h-full flex-col border border-gold-2 bg-cream transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-20px_rgba(120,80,30,0.45)]">
       <div className="zoom-img shine relative aspect-[382/235] overflow-hidden">
         <Image src={img} alt={title} fill sizes="(min-width:1024px) 382px, (min-width:640px) 50vw, 100vw" className="object-cover" />
         <span className="absolute top-3.5 left-3.5 border border-gold-2 bg-coal/90 px-3.5 py-2 text-[12px] font-semibold tracking-[0.18em] text-white uppercase">

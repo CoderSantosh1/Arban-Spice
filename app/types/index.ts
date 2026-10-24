@@ -39,4 +39,14 @@ export const desserts = sections.Menu.desserts;
 export const achievements = sections.About.achievements;
 export const whyChooseContent = sections.About.whyChoose;
 
+/** URL slug for a blog post, derived from its title ("5 Delicious Pasta…" → "5-delicious-pasta…"). */
+export const postSlug = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+export const getPostBySlug = (slug: string) => posts.find((post) => postSlug(post.title) === slug);
+
 export type { Dish };

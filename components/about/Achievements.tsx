@@ -7,7 +7,7 @@ import Reveal from "@/components/shared/Reveal";
 
 export function Achievements() {
   return (
-    <section className="relative isolate overflow-hidden py-14 sm:py-16 lg:py-[68px]">
+    <section className="relative isolate overflow-hidden section-y">
       {/* Generated food-themed background */}
       <div className="absolute inset-0 -z-20">
         <Image

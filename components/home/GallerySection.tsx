@@ -8,7 +8,7 @@ import SectionHeading from "@/components/shared/SectionHeading";
 
 export function GallerySection() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden section-y">
       <LeafBranch className="absolute top-16 -left-10 h-72 w-44 animate-sway opacity-60" />
       <Script className="absolute top-10 -right-6 text-[150px]">{homeCopy.gallery.script}</Script>
       <div className="container-x relative">

@@ -8,7 +8,7 @@ import { BlogIntro } from "./BlogIntro";
 
 export function BlogSection() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden section-y">
       <LeafBranch className="absolute top-24 -left-10 h-72 w-44 animate-sway opacity-60" />
       <Script className="absolute top-4 -right-4 text-[150px]">Blog</Script>
       <div className="container-x relative">

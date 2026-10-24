@@ -109,10 +109,13 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <Reveal variant="fade" className="relative h-[420px] w-full overflow-hidden lg:h-[480px]">
+     <Reveal
+        variant="fade"
+        className="relative h-[420px] w-full overflow-hidden lg:h-[480px]"
+      >
         <iframe
-          title={contactPageContent.mapTitle}
-          src={contactPageContent.mapUrl}
+          title="Our location in Times Square, New York, USA"
+          src="https://maps.google.com/maps?q=Times%20Square%2C%20New%20York%2C%20NY%2C%20USA&output=embed"
           className="h-full w-full border-0"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

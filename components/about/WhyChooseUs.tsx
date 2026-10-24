@@ -8,7 +8,7 @@ import Reveal from "@/components/shared/Reveal";
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden section-y">
       <LeafBranch className="absolute bottom-0 left-0 h-64 w-40 animate-sway opacity-60" />
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
         <div>

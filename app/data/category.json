@@ -45,17 +45,7 @@
       },
       {
         "label": "Blog",
-        "href": "/blog",
-        "children": [
-          {
-            "label": "Our Blogs",
-            "href": "/blog"
-          },
-          {
-            "label": "Blog Detail",
-            "href": "/blog-details"
-          }
-        ]
+        "href": "/blog"
       },
       {
         "label": "Contact Us",
@@ -177,9 +167,9 @@
           "href": "https://instagram.com"
         },
         {
-          "icon": "twitter",
-          "label": "Twitter",
-          "href": "https://twitter.com"
+          "icon": "xLogo",
+          "label": "X",
+          "href": "https://x.com"
         },
         {
           "icon": "youtube",
@@ -244,9 +234,9 @@
           "href": "https://instagram.com"
         },
         {
-          "icon": "twitter",
-          "label": "Twitter",
-          "href": "https://twitter.com"
+          "icon": "xLogo",
+          "label": "X",
+          "href": "https://x.com"
         },
         {
           "icon": "youtube",
@@ -368,14 +358,14 @@
       "formHeadingFirst": "We’d Love to",
       "formHeadingSecond": "Hear from You",
       "mapTitle": "ArbanSpice location map",
-      "mapUrl": "https://www.google.com/maps?q=Connaught+Place,+New+Delhi&output=embed",
+      "mapUrl": "https://www.google.com/maps?q=1234+Main+Street,+Springfield,+IL+62701,+USA&output=embed",
       "cards": [
         {
           "icon": "mapPinLine",
           "title": "Our Location",
           "lines": [
-            "123 Food Street, Connaught",
-            "Place, New Delhi, India - 110001"
+            "1234 Main Street, Suite 100",
+            "Springfield, IL 62701, USA"
           ],
           "small": true
         },

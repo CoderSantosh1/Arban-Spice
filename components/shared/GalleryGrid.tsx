@@ -1,17 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gallery, galleryGridContent } from "@/app/types";
 import { IconById } from "./IconById";
 
+import Pagination from "./Pagination";
 import Reveal from "./Reveal";
+
+const PAGE_SIZE = 9;
 
 
 export default function GalleryGrid() {
   const [filter, setFilter] = useState(galleryGridContent.filters[0]);
   const [open, setOpen] = useState<number | null>(null);
-  const items = gallery.map((src, i) => ({ src, i, tag: galleryGridContent.tags[i] })).filter((g) => filter === galleryGridContent.filters[0] || g.tag === filter);
+  const [page, setPage] = useState(1);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const filtered = gallery.map((src, i) => ({ src, i, tag: galleryGridContent.tags[i] })).filter((g) => filter === galleryGridContent.filters[0] || g.tag === filter);
+  const pageCount = Math.ceil(filtered.length / PAGE_SIZE);
+  const items = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const changeFilter = (f: string) => {
+    setFilter(f);
+    setPage(1);
+  };
+
+  const changePage = (p: number) => {
+    setPage(p);
+    gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const step = useCallback(
     (d: number) => setOpen((o) => (o === null ? o : (o + d + gallery.length) % gallery.length)),
@@ -40,7 +57,7 @@ export default function GalleryGrid() {
           <button
             key={f}
             type="button"
-            onClick={() => setFilter(f)}
+            onClick={() => changeFilter(f)}
             className={`border px-5 py-2 text-[12px] font-medium tracking-[0.2em] uppercase transition-all duration-300 ${
               filter === f ? "border-gold bg-gold text-white" : "border-gold-2 text-ink hover:border-gold hover:text-gold"
             }`}
@@ -50,9 +67,9 @@ export default function GalleryGrid() {
         ))}
       </Reveal>
 
-      <div className="mx-auto mt-10 grid max-w-[1130px] gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div ref={gridRef} className="mx-auto mt-10 grid max-w-[1130px] scroll-mt-32 gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ src, i }, k) => (
-          <div key={`${filter}-${src}`} className="frame ml-5 animate-[heroIn_0.7s_both]" style={{ animationDelay: `${(k % 6) * 70}ms`, opacity: 0, transform: "translateY(30px)" }}>
+          <div key={`${filter}-${page}-${src}`} className="frame ml-5 animate-[heroIn_0.7s_both]" style={{ animationDelay: `${(k % 6) * 70}ms`, opacity: 0, transform: "translateY(30px)" }}>
             <button
               type="button"
               onClick={() => setOpen(i)}
@@ -69,6 +86,8 @@ export default function GalleryGrid() {
           </div>
         ))}
       </div>
+
+      {pageCount > 1 && <Pagination pages={pageCount} page={page} onPageChange={changePage} className="mt-12" />}
 
       {open !== null && (
         <div role="dialog" aria-modal="true" aria-label={galleryGridContent.labels.viewer} className="fixed inset-0 z-[90] grid animate-[fadeIn_0.3s] place-items-center bg-black/90 p-4" onClick={() => setOpen(null)}>

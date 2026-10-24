@@ -1,9 +1,23 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { assets, uiText } from "@/app/types";
 import { useEffect, useState } from "react";
 import { ArrowUp } from "@/components/shared/Icons";
+
+/**
+ * Next.js keeps the scroll position when the new page is still in view, so a footer link
+ * would open the next page part-way down. Jump to the top on every route change instead.
+ */
+export function ScrollToTop() {
+  const pathname = usePathname();
+  useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
 
 /** Brief branded curtain on first load; slides up via CSS. */
 export function Preloader() {

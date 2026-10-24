@@ -6,7 +6,7 @@ import { ChefCard } from "./ChefCard";
 
 export function ChefsSection() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden section-y">
       <LeafBranch className="absolute bottom-10 -left-12 h-72 w-44 animate-sway opacity-60" />
       <Script className="absolute top-6 -right-6 text-[160px]">{homeCopy.chefs.script}</Script>
       <div className="container-x relative">

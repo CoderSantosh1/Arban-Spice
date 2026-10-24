@@ -36,7 +36,7 @@ export function TestimonialsSection() {
     "absolute top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-[#c69250] text-white shadow-[0_8px_20px_-8px_rgba(120,80,30,0.6)] transition-all duration-300 hover:scale-110 hover:bg-[#152036] sm:grid";
 
   return (
-    <section className="relative isolate overflow-hidden pt-12 pb-16 lg:pt-14 lg:pb-[70px]">
+    <section className="relative isolate overflow-hidden section-y">
       {/* Background: cream paper with scallop plate, cutlery and leaf line-art baked in */}
       <Image src={assets.testimonialsBackground} alt="" fill sizes="100vw" className="-z-10 object-cover object-center" />
 

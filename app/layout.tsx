@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Great_Vibes, Marcellus, Outfit, Playfair_Display } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { Preloader, ScrollExtras } from "@/components/layout/Chrome";
+import { Preloader, ScrollExtras, ScrollToTop } from "@/components/layout/Chrome";
 import "./globals.css";
 
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -25,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col">
         <Preloader />
         <ScrollExtras />
+        <ScrollToTop />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
