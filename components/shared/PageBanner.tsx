@@ -33,7 +33,7 @@ export function PageBanner({ title, crumb, parent }: { title: string; crumb?: st
           </span>
           <CrossMark className="hidden h-4 w-8 animate-[fadeIn_1s_1.2s_both] text-gold-2 sm:block" />
         </h1>
-        <nav aria-label="Breadcrumb" className="mt-14 animate-[fadeIn_1s_0.9s_both] text-[13px] [text-shadow:0_1px_8px_rgba(0,0,0,.7)] font-medium tracking-[0.16em] uppercase sm:mt-20">
+        <nav aria-label="Breadcrumb" className="mt-4 animate-[fadeIn_1s_0.9s_both] text-[13px] [text-shadow:0_1px_8px_rgba(0,0,0,.7)] font-medium tracking-[0.16em] uppercase ">
           <Link href="/" className="transition-colors hover:text-gold-2">{uiText.breadcrumbHome}</Link>
           <span className="mx-2">/</span>
           {parent && (
